@@ -26,7 +26,7 @@ window.PORTFOLIO = {
       { label: "Location",   value: "—", stat: "" },
       { label: "Experience", value: "—", stat: "" },
       { label: "Education",  value: "—", stat: "" },
-      { label: "GitHub",     value: "Portfolio Repository", href: "https://github.com/ducahhtr1405/portfolio", stat: "" },
+      { label: "GitHub",     value: "ducahhtr1405", href: "https://github.com/ducahhtr1405", stat: "" },
     ],
     info: { effect: "Bio", text: "Placeholder — write a short introduction about yourself here." },
   },
