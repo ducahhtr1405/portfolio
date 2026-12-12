@@ -594,6 +594,7 @@
     const id = page?.dataset.page;
     const i = state.rows[id] ?? 0;
     let href = "";
+    if (id === "about") href = D.about.rows[i]?.href;
     if (id === "contact") href = D.contact.rows[i]?.href;
     if (id === "projects") href = D.projects[i]?.link;
     if (href) window.open(href, "_blank", "noopener");
