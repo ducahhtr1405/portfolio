@@ -21,12 +21,10 @@ window.PORTFOLIO = {
   about: {
     tag: "PROFILE",
     rows: [
-      { label: "Name",       value: "—", stat: "" },
-      { label: "Role",       value: "—", stat: "" },
-      { label: "Location",   value: "—", stat: "" },
+      { label: "Role",       value: "Student", stat: "" },
+      { label: "Location",   value: "Ha Noi, Viet Nam", stat: "" },
       { label: "Experience", value: "—", stat: "" },
-      { label: "Education",  value: "—", stat: "" },
-      { label: "GitHub",     value: "ducahhtr1405", href: "https://github.com/ducahhtr1405", stat: "" },
+      { label: "Education",  value: "University of Engineering and Technology - VNU", stat: "" },
     ],
     info: { effect: "Bio", text: "Placeholder — write a short introduction about yourself here." },
   },
