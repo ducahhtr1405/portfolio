@@ -43,7 +43,7 @@
 
   /* ---------------- Âm thanh ---------------- */
   const soundBtn = $(".sound");
-  const bgm = new Audio("colors_your_night.mp3");
+  const bgm = new Audio("assets/colors_your_night.mp3");
   bgm.loop = true;
   bgm.preload = "auto";
   bgm.volume = 0;
