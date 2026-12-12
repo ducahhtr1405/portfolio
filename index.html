@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="is-intro">
+
+    <!-- Nền: video intro lặn xuống rồi nối liền sang vòng lặp ping-pong (123-321) -->
+    <div class="bg" aria-hidden="true">
+      <video class="bg__video bg__video--loop" src="assets/bg-loop.mp4" muted loop playsinline preload="auto"></video>
+      <video class="bg__video bg__video--intro" src="assets/bg-intro.mp4" muted playsinline preload="auto"></video>
+    </div>
+    <div class="bubbles" aria-hidden="true"></div>
+
+    <!-- Chữ dọc lớn mép trái -->
+    <div class="name-vertical" aria-hidden="true"></div>
+
+    <!-- Nút bật/tắt âm thanh (góc trên trái) -->
+    <button class="sound" type="button" aria-label="Bật/tắt âm thanh" aria-pressed="false" tabindex="-1" title="Âm thanh (M)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="sound__spk" d="M3 9v6h4l5 4V5L7 9H3z"/>
+        <path class="sound__wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="sound__off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Hộp trắng góc trên trái -->
+    <div class="wallet">
+      <span class="wallet__value"></span>
+      <span class="wallet__label"></span>
+    </div>
+
+    <!-- Menu chính -->
+    <nav class="menu" aria-label="Main menu">
+      <ul class="menu__list" role="menu"></ul>
+    </nav>
+
+    <!-- Các trang con (render từ js/data.js) + nền chung cho các danh mục -->
+    <main class="pages">
+      <div class="pages__bg" aria-hidden="true">
+        <video class="pages__video" src="assets/bg-categories.mp4" muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="pages__list"></div>
+    </main>
+
+    <!-- HUD góc dưới phải -->
+    <div class="hud">
+      <div class="hud__desc">
+        <span class="hud__title"></span>
+        <span class="hud__sub">Command</span>
+      </div>
+      <div class="hud__keys">
+        <button class="key" type="button" data-action="confirm" tabindex="-1"><kbd>Space</kbd><span>Confirm</span></button>
+        <button class="key" type="button" data-action="back" tabindex="-1"><kbd>C</kbd><span class="key__back">Close</span></button>
+      </div>
+    </div>
+
+    <!-- Phím di chuyển (gợi ý) -->
+    <div class="hint" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
