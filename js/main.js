@@ -296,6 +296,8 @@
   const REVEAL_AT = 1.85;   // giây — lúc menu bắt đầu hiện trong intro
   const introVideo = $(".bg__video--intro");
   const loopVideo = $(".bg__video--loop");
+  const XFADE_LEAD = 0.22;  // giây — bật vòng lặp sớm trước khi intro hết
+  const XFADE_MS = 220;
   let loopStarted = false;
   let pendingPlay = false;
   let introHidden = false;
@@ -336,12 +338,17 @@
     loopVideo.loop = true;
 
     const p = loopVideo.play();
-    const fallbackTimer = setTimeout(hideIntro, 120);
+    let fading = false;
+    // Cross-fade ngắn: vòng lặp đã chạy sẵn bên dưới nên không bị khựng khi đổi video
     const done = () => {
       clearTimeout(fallbackTimer);
-      hideIntro();
-      warmCatVideo();
+      if (fading) return;
+      fading = true;
+      introVideo.classList.add("is-fading");
+      setTimeout(hideIntro, XFADE_MS + 60);
+      setTimeout(warmCatVideo, 1500);   // tránh giải mã thêm video lúc đang chuyển cảnh
     };
+    const fallbackTimer = setTimeout(done, 160);
 
     if (typeof loopVideo.requestVideoFrameCallback === "function") {
       loopVideo.requestVideoFrameCallback(done);
@@ -371,7 +378,7 @@
     function watchIntro() {
       if (loopStarted || state.mode === "page") return;
       if (state.mode === "intro" && introVideo.currentTime >= REVEAL_AT) reveal();
-      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.04) {
+      if (introVideo.duration && introVideo.currentTime >= introVideo.duration - XFADE_LEAD) {
         startLoop();
         return;
       }
@@ -384,6 +391,7 @@
       reveal();
     });
 
+    loopVideo.load();
     const p = introVideo.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
@@ -698,5 +706,27 @@
   renderPages();
   spawnBubbles();
   updateHud();
-  setupVideo();
+  // Màn hình nhấn để vào: cần 1 thao tác của người dùng thì trình duyệt mới cho phát nhạc
+  const gate = document.getElementById("start");
+  const gateName = gate && gate.querySelector(".start__name");
+  if (gateName) gateName.textContent = String(D.name).toUpperCase();
+  let gateOpen = false;
+  function openGate(e) {
+    if (gateOpen) return;
+    gateOpen = true;
+    if (e) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
+    unlockAudio();
+    gate.classList.add("is-leaving");
+    setTimeout(() => gate.remove(), 650);
+    setupVideo();
+  }
+  if (gate) {
+    gate.addEventListener("click", openGate);
+    document.addEventListener("keydown", (e) => {
+      if (gateOpen || e.ctrlKey || e.metaKey || e.altKey || ["Shift", "Control", "Alt", "Meta", "Tab"].includes(e.key)) return;
+      openGate(e);
+    }, true);
+  } else {
+    setupVideo();
+  }
 })();
