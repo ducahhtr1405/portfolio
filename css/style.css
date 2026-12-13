@@ -945,7 +945,7 @@ kbd { font-family: var(--font-ui); }
   content: "";
   position: absolute;
   inset: -40px;
-  background: url("../assets/press-start-wide.jpg") center / cover;
+  background: url("../assets/press-start-clean.jpg") center / cover;
   filter: blur(28px) brightness(.8);
 }
 .start.is-leaving { opacity: 0; pointer-events: none; }
@@ -958,7 +958,53 @@ kbd { font-family: var(--font-ui); }
   transform: translate(-50%, -50%);
   container-type: size;
 }
-.start__img { position: absolute; left: -50%; top: 0; width: 200%; height: 100%; display: block; max-width: none; }
+.start__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  /* mép ảnh mờ dần vào nền để không có đường cắt cứng khi màn hình rộng hơn 16:9 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.start__bar {   /* thanh xanh bên trái kéo dài tới mép màn hình như trong game */
+  position: absolute;
+  right: 94.95cqw;
+  width: 100vw;
+  top: 24.07cqh;
+  height: 43.98cqh;
+  background: #0000c6;
+}
+@property --k { syntax: "<number>"; inherits: false; initial-value: 1; }
+.start__title {
+  position: absolute;
+  left: 5.7cqw;
+  top: 13.6cqw;
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-weight: 700;
+  font-size: 11.25cqw;
+  line-height: 8.23cqw;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  transform: scaleX(.87);
+  transform-origin: 0 0;
+}
+.start__fill,
+.start__line { position: absolute; left: 0; top: 0; display: block; }
+.start__line {   /* viền: lúc nào cũng hiện */
+  position: relative;
+  color: transparent;
+  -webkit-text-stroke: .16cqw rgba(255, 255, 255, .95);
+}
+.start__fill {   /* chữ đặc trắng, bị các sọc chéo cắt dần thành trong suốt rồi hiện lại */
+  color: #fff;
+  animation: stripes 5.2s cubic-bezier(.45, 0, .25, 1) infinite;
+  -webkit-mask-image: repeating-linear-gradient(115deg, #000 0, #000 calc(var(--k) * 7.5cqw), transparent calc(var(--k) * 7.5cqw), transparent 7.5cqw);
+  mask-image: repeating-linear-gradient(115deg, #000 0, #000 calc(var(--k) * 7.5cqw), transparent calc(var(--k) * 7.5cqw), transparent 7.5cqw);
+}
+@keyframes stripes {
+  0%, 14%  { --k: 1; }
+  50%, 66% { --k: 0; }
+  100%     { --k: 1; }
+}
 .start__name,
 .start__brand {
   position: absolute;

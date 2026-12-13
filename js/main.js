@@ -113,8 +113,36 @@
       o.stop(t + dur + 0.02);
     });
   }
+  function whoosh() {
+    const len = Math.floor(actx.sampleRate * 0.55);
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = actx.createBufferSource();
+    src.buffer = buf;
+    const bp = actx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.Q.value = 1.1;
+    const t = actx.currentTime;
+    bp.frequency.setValueAtTime(260, t);
+    bp.frequency.exponentialRampToValueAtTime(5200, t + 0.45);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.22);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.52);
+    src.connect(bp).connect(g).connect(actx.destination);
+    src.start(t);
+    src.stop(t + 0.56);
+  }
   function sfx(name) {
     if (muted || !actx || actx.state !== "running") return;
+    if (name === "enter") {
+      whoosh();
+      tone(1290, 0.28, 0.06);
+      tone(1720, 0.34, 0.06, 0.07);
+      tone(2580, 0.55, 0.07, 0.14);
+      return;
+    }
     if (name === "move") tone(1720, 0.11, 0.07);
     else if (name === "confirm") { tone(1720, 0.09, 0.07); tone(2580, 0.18, 0.07, 0.07); }
     else if (name === "back") { tone(1290, 0.09, 0.07); tone(860, 0.16, 0.06, 0.06); }
@@ -722,6 +750,8 @@
     gateOpen = true;
     if (e) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
     unlockAudio();
+    const playEnter = () => sfx("enter");
+    if (actx && actx.state !== "running") actx.resume().then(playEnter).catch(() => {}); else playEnter();
     gate.classList.add("is-leaving");
     setTimeout(() => gate.remove(), 650);
     setupVideo();
