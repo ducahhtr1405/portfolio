@@ -73,7 +73,7 @@ kbd { font-family: var(--font-ui); }
 }
 .bg__video--intro {
   z-index: 1;
-  transition: opacity .22s linear;
+  transition: opacity .09s linear;
 }
 .bg__video--intro.is-fading { opacity: 0; }
 .bg__video.is-hidden {
@@ -945,7 +945,7 @@ kbd { font-family: var(--font-ui); }
   content: "";
   position: absolute;
   inset: -40px;
-  background: url("../assets/press-start.jpg") center / cover;
+  background: url("../assets/press-start-wide.jpg") center / cover;
   filter: blur(28px) brightness(.8);
 }
 .start.is-leaving { opacity: 0; pointer-events: none; }
@@ -958,7 +958,7 @@ kbd { font-family: var(--font-ui); }
   transform: translate(-50%, -50%);
   container-type: size;
 }
-.start__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.start__img { position: absolute; left: -50%; top: 0; width: 200%; height: 100%; display: block; max-width: none; }
 .start__name,
 .start__brand {
   position: absolute;

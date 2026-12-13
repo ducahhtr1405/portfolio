@@ -296,8 +296,8 @@
   const REVEAL_AT = 1.85;   // giây — lúc menu bắt đầu hiện trong intro
   const introVideo = $(".bg__video--intro");
   const loopVideo = $(".bg__video--loop");
-  const XFADE_LEAD = 0.22;  // giây — bật vòng lặp sớm trước khi intro hết
-  const XFADE_MS = 220;
+  const XFADE_LEAD = 0.07;  // giây — bật vòng lặp sớm trước khi intro hết
+  const XFADE_MS = 90;
   let loopStarted = false;
   let pendingPlay = false;
   let introHidden = false;
@@ -392,6 +392,12 @@
     });
 
     loopVideo.load();
+    // Làm nóng bộ giải mã vòng lặp (chạy thử rồi dừng ở frame 0) để lúc chuyển không bị khựng
+    loopVideo.addEventListener("canplaythrough", () => {
+      if (loopStarted) return;
+      const w = loopVideo.play();
+      if (w && w.then) w.then(() => { if (!loopStarted) { loopVideo.pause(); loopVideo.currentTime = 0; } }).catch(() => {});
+    }, { once: true });
     const p = introVideo.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
