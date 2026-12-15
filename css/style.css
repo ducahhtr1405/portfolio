@@ -115,10 +115,10 @@ kbd { font-family: var(--font-ui); }
 .name-vertical {
   position: absolute;
   z-index: 2;
-  left: -.4vh;
-  top: 50%;
+  left: .25vh;
+  top: 47.5%;
   font-family: var(--font-display);
-  font-size: clamp(56px, 14.5vh, 180px);
+  font-size: clamp(50px, 12.6vh, 152px);
   line-height: .8;
   letter-spacing: -.02em;
   color: var(--ink);
@@ -972,38 +972,25 @@ kbd { font-family: var(--font-ui); }
   height: 43.98cqh;
   background: #0000c6;
 }
-@property --k { syntax: "<number>"; inherits: false; initial-value: 1; }
 .start__title {
   position: absolute;
-  left: 5.7cqw;
-  top: 13.6cqw;
-  margin: 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
-  font-weight: 700;
-  font-size: 11.25cqw;
-  line-height: 8.23cqw;
-  letter-spacing: -.045em;
-  white-space: nowrap;
-  transform: scaleX(.87);
-  transform-origin: 0 0;
+  left: 5.1cqw;
+  top: 13.4cqw;
+  width: 43.75cqw;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
 }
-.start__fill,
-.start__line { position: absolute; left: 0; top: 0; display: block; }
-.start__line {   /* viền: lúc nào cũng hiện */
-  position: relative;
-  color: transparent;
-  -webkit-text-stroke: .16cqw rgba(255, 255, 255, .95);
+.start__s {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: p3stripes 4.8s cubic-bezier(.55, 0, .25, 1) infinite both;
+  animation-delay: calc(var(--s, 0) * 65ms);
 }
-.start__fill {   /* chữ đặc trắng, bị các sọc chéo cắt dần thành trong suốt rồi hiện lại */
-  color: #fff;
-  animation: stripes 5.2s cubic-bezier(.45, 0, .25, 1) infinite;
-  -webkit-mask-image: repeating-linear-gradient(115deg, #000 0, #000 calc(var(--k) * 7.5cqw), transparent calc(var(--k) * 7.5cqw), transparent 7.5cqw);
-  mask-image: repeating-linear-gradient(115deg, #000 0, #000 calc(var(--k) * 7.5cqw), transparent calc(var(--k) * 7.5cqw), transparent 7.5cqw);
-}
-@keyframes stripes {
-  0%, 14%  { --k: 1; }
-  50%, 66% { --k: 0; }
-  100%     { --k: 1; }
+@keyframes p3stripes {
+  0%, 8%   { transform: scaleX(1); }
+  36%, 60% { transform: scaleX(0); }
+  92%, 100%{ transform: scaleX(1); }
 }
 .start__name,
 .start__brand {
@@ -1016,7 +1003,7 @@ kbd { font-family: var(--font-ui); }
   white-space: nowrap;
   text-shadow: 0 .1cqw .5cqw rgba(0, 20, 110, .35);
 }
-.start__name { top: 10.6cqw; font-size: 3.4cqw; letter-spacing: .005em; }
+.start__name { top: 10.7cqw; font-size: 2.5cqw; letter-spacing: .01em; }
 .start__brand {
   top: 49.1cqw;
   font-size: 3.3cqw;
