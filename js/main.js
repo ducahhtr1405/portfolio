@@ -162,8 +162,7 @@
     if (e.key.toLowerCase() === "m" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) setMuted(!muted);
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) bgm.pause();
-    else if (!muted) playBgm();
+    if (!document.hidden && !muted && bgm.paused) playBgm();
   });
   /* ---------------- Render ---------------- */
   // Độ lệch ngang bám sát mép phải nhân vật trên nền xanh và góc xòe quạt như menu.mp4
