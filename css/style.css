@@ -981,16 +981,19 @@ kbd { font-family: var(--font-ui); }
   overflow: visible;
   pointer-events: none;
 }
-.start__s {
-  transform-box: fill-box;
-  transform-origin: 100% 50%;
-  animation: p3stripes 4.8s cubic-bezier(.55, 0, .25, 1) infinite both;
-  animation-delay: calc(var(--s, 0) * 65ms);
+.start__intro-mask {
+  animation: p3intro-wipe 1.55s cubic-bezier(.68, 0, .92, .32) 2.0s both;
 }
-@keyframes p3stripes {
-  0%, 8%   { transform: scaleX(1); }
-  36%, 60% { transform: scaleX(0); }
-  92%, 100%{ transform: scaleX(1); }
+.start__sweep-mask {
+  animation: p3sweep-wipe 3.4s cubic-bezier(.68, 0, .92, .32) 5.5s infinite;
+}
+@keyframes p3intro-wipe {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(1550px); }
+}
+@keyframes p3sweep-wipe {
+  0%         { transform: translateX(0); }
+  40%, 100%  { transform: translateX(1550px); }
 }
 .start__name,
 .start__brand {
